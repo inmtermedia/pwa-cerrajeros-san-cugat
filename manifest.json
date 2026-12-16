@@ -1,0 +1,19 @@
+{
+
+"name": "App Comercio Badalona",
+
+"short_name": "Mi Comercio",
+
+"start_url": "./index.html",
+
+"display": "standalone",
+
+"background_color": "#ffffff",
+
+"theme_color": "#0f172a",
+
+"orientation": "portrait",
+
+"icons": [
+
+{

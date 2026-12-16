@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title id="page-title">App Oficial</title>
+
+<link rel="manifest" href="./manifest.json" />
+
+<meta name="theme-color" content="#0f172a" id="theme-meta" />
+
+<style>
+
+:root { --primary: #0f172a; --accent: #2563eb; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+body { background: #f8fafc; color: #1e293b; padding-bottom: 40px; }
+
+header { background: var(--primary); color: #fff; padding: 32px 20px 28px; border-radius: 0 0 24px 24px; text-align: center; }
+
+.badge { display: inline-block; background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 999px; font-size: 12px; margin-bottom: 10px; }
+
+h1 { font-size: 26px; margin-bottom: 8px; }
+
+header p { font-size: 14px; opacity: 0.9; max-width: 420px; margin: 0 auto; line-height: 1.4; }
+
+.container { max-width: 480px; margin: -18px auto 0; padding: 0 16px; }
+
+.promo { background: #fff; border-left: 5px solid var(--accent); padding: 16px; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); margin-bottom: 16px; }
+
+.promo strong { display: block; color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 15px; border: none; cursor: pointer; }
+
+.btn-wa { background: #16a34a; color: #fff; grid-column: span 2; }
+
+.btn-call { background: var(--accent); color: #fff; }
+
+.btn-map { background: #e2e8f0; color: #0f172a; }
+
+.card { background: #fff; padding: 18px; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); margin-bottom: 12px; }
+
+.card h2 { font-size: 14px; color: #64748b; text-transform: uppercase; margin-bottom: 6px; }
+
+.card p { font-size: 15px; line-height: 1.5; }
+
+#install-btn { display: none; width: 100%; background: var(--primary); color: #fff; margin-top: 8px; }
+
+</style>
+
+</head>
+
+<body>
+
+<header id="hero">
+
+<span class="badge" id="categoria">Cargando...</span>
+
+<h1 id="nombre">Comercio Local</h1>
+
+<p id="descripcion"></p>
+
+</header>
+
+<main class="container">
+
+<div class="promo">
+
+<strong>Ventaja exclusiva App</strong>
+
+<span id="oferta"></span>
+
+</div>
+
+<div class="actions">
+
+<a id="btn-wa" class="btn btn-wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+
+<a id="btn-call" class="btn btn-call">Llamar ahora</a>
+
+<a id="btn-map" class="btn btn-map" target="_blank" rel="noopener">Cómo llegar</a>
+
+</div>
+
+<div class="card">
+
+<h2>Horario</h2>
+
+<p id="horario"></p>
+
+</div>
+
+<div class="card">
+
+<h2>Dirección</h2>
+
+<p id="direccion"></p>
+
+</div>
+
+<button id="install-btn" class="btn">Instalar App en el móvil</button>
+
+</main>
+
+<script>
+
+fetch('./config.json')
+
+.then(r => r.json())
+
+.then(cfg => {
+
+document.documentElement.style.setProperty('--primary', cfg.colorPrimario);
+
+document.documentElement.style.setProperty('--accent', cfg.colorAcento);
+
+document.getElementById('theme-meta').content = cfg.colorPrimario;
+
+document.getElementById('page-title').textContent = cfg.nombre;
+
+document.getElementById('nombre').textContent = cfg.nombre;
+
+document.getElementById('categoria').textContent = cfg.categoria;
+
+document.getElementById('descripcion').textContent = cfg.descripcion;
+
+document.getElementById('oferta').textContent = cfg.ofertaBienvenida;
+
+document.getElementById('horario').textContent = cfg.horario;
+
+document.getElementById('direccion').textContent = cfg.direccion;
+
+document.getElementById('btn-wa').href = [https://wa.me/$](https://wa.me/$){cfg.whatsapp}?text=${encodeURIComponent('Hola ' + cfg.nombre + ', os escribo desde vuestra App')};
+
+document.getElementById('btn-call').href = tel:${cfg.telefono};
+
+document.getElementById('btn-map').href = [https://www.google.com/maps/search/?api=1&query=$](https://www.google.com/maps/search/?api=1&query=$){encodeURIComponent(cfg.nombre + ' ' + cfg.direccion)};
+
+});
+
+if ('serviceWorker' in navigator) {
+
+navigator.serviceWorker.register('./sw.js');
+
+}
+
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+
+e.preventDefault();
+
+deferredPrompt = e;
+
+const btn = document.getElementById('install-btn');
+
+btn.style.display = 'flex';
+
+btn.onclick = () => deferredPrompt.prompt();
+
+});
+
+</script>
+
+</body>
+
+</html>
+
+(Nota: al copiar index.html, asegúrate de coger desde la primera línea <!DOCTYPE html> hasta la última línea </html>). Avísame en cuanto los tengas guardados en GitHub.
